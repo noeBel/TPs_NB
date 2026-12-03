@@ -173,8 +173,6 @@ void skiplist_map_reverse(const SkipList* d, ScanOperator f, void *user_data){
 	}
 }
 
-
-
 struct s_SkipListIterator {
 	Noeud* curseur;
 	SkipList* collection;

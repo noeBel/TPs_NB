@@ -111,7 +111,7 @@ void printSL(int v, void* user_data){
 
 void test_construction(int num){
 	SkipList* d=buildlist(num);
-	printf("SkipList (%d)\n",skiplist_size(d));
+	printf("Skiplist (%d)\n",skiplist_size(d));
 	skiplist_map(d,printSL,stdout);
 	printf("\n");
 	skiplist_delete(&d);
@@ -148,9 +148,9 @@ void test_search(int num){
 	printf("Search %u values : \n",nb_val);
 	printf("\tFound %d\n",found);
 	printf("\tNot found %d\n",nb_val-found);
-	printf("\tMin %d\n",min);
-	printf("\tMax %d\n",max);
-	printf("\tMean %d\n",sum/nb_val);
+	printf("\tMin number of operations : %d\n",min);
+	printf("\tMax number of operations : %d\n",max);
+	printf("\tMean number of operations : %d\n",sum/nb_val);
 	skiplist_delete(&d);
 }
 
@@ -194,23 +194,23 @@ void test_search_iterator(int num){
 	for (unsigned int i=0;i<nb_val;i++){
 		v=read_int(search);
 		if (iterator_search(d,v,&nb_op)){
-			//printf("%d -> true\n",v);
+			printf("%d -> true\n",v);
 			found++;
 		} else {
-			//printf("%d -> false\n",v);
+			printf("%d -> false\n",v);
 		}
 		min=nb_op<min?nb_op:min;
 		max=nb_op>max?nb_op:max;
 		sum+=nb_op;
 	}
-	printf("Statistics :\n");
+	printf("Statistics : \n");
 	printf("\tSize of list : %d\n",skiplist_size(d));
-	printf("Search %u values : \n",nb_val);
+	printf("Search %u values :\n",nb_val);
 	printf("\tFound %d\n",found);
 	printf("\tNot found %d\n",nb_val-found);
-	printf("\tMax %d\n",max);
-	printf("\tMin %d\n",min);
-	printf("\tMean %d\n",sum/nb_val);
+	printf("\tMin number of operations : %d\n",min);
+	printf("\tMax number of operations : %d\n",max);
+	printf("\tMean number of operations : %d\n",sum/nb_val);
 	skiplist_delete(&d);
 }
 
@@ -226,7 +226,7 @@ void test_remove(int num){
 		v=read_int(remove);
 		skiplist_remove(d,v);
 	}
-	printf("SkipList (%d)\n",skiplist_size(d));
+	printf("Skiplist (%d)\n",skiplist_size(d));
 	skiplist_map_reverse(d,printSL,stdout);
 	printf("\n");
 	skiplist_delete(&d);
