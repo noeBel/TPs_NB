@@ -7,9 +7,7 @@ Pour le constructeur create, je n'ai que alloué la mémoire pour la Liste et la
 Pour tout les parcours de liste, j'ai remarqué que les noeuds sont toujours rangés vers une des lignes de pointeurs, donc en suivant ces lignes(sur la position [0] des listes pour mon code) on peut parcourir tout les noeuds de la liste, la traitant comme une liste simple à un pointeur chaque.
 J'ai utilisé ceci pour delete(ou j'ai passé curseur au successeur[0] avant de libérer chaque fois l'element précedent) at et map
 Pour at, vu le problème d'efficacité, j'ai pensé à faire un if else pour simplifier le parcours, tel que si l'indice est plus prés de la fin il commence à la fin et recule(utilisant une comparaison avec size). J'ai utilisé une méthode similaire pour l'Iterateur
-
 Size est supposé être complexité Θ(1), donc il faut forcément l'avoir comme attribut.
-
 
 Pour insert, comme un Noeud peut avoir de différents successeurs et prédecesseurs sur différents niveau, j'ai decidé de traiter chaque niveau séparemment dans ma premiére version. Avec une boucle for de 0 au niveau du nouveau noeud, je ferais chaque fois un curseur qui parcours ce niveau jusqu'à atteindre ou la fin, ou un element plus grand.
 Ceci signifie donc que l'insertion à une complexité de n*m ou n est la taille de la liste et m le niveau arbitrairement choisi du Noeud inseré. Donc dans le meilleur cas ou le noeud n'est que niveau 1 et inséré à la premiére position, de compléxité Ω(1), et dans le pire cas ou le Noeud est niveau maximal et on doit parcourir tout les niveaux Ο(n*m) ou m est le niveau maximal de la liste.
