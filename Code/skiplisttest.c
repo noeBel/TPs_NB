@@ -177,7 +177,6 @@ bool iterator_search(SkipList* d, int value, unsigned int *nb_operations){
 			nb++;
 		}
 	}
-	if (nb>10) printf("->%d\n",value);
 	*nb_operations=nb;
 	return skiplist_iterator_value(it)==value;
 }

@@ -156,30 +156,30 @@ int skiplist_at(const SkipList* d, unsigned int i){
 	return curseur->key;
 }
 
+void map_auxiliaire(const SkipList* d, ScanOperator f, void *user_data, IteratorDirection w){
+	SkipListIterator *it=skiplist_iterator_create(d,w);
+	it=skiplist_iterator_begin(it);
+	while ((!skiplist_iterator_end(it))){
+		f(skiplist_iterator_value(it),user_data);
+		it=skiplist_iterator_next(it);
+	}
+}
 //map front to back -> parcours croissant
 void skiplist_map(const SkipList* d, ScanOperator f, void *user_data){
-	Noeud* curseur=d->sentinel;
-	for (unsigned int i=0;i<d->size;i++){
-		curseur=curseur->succ[0];
-		f(curseur->key,user_data);
-	}
+	map_auxiliaire(d,f,user_data,FORWARD_ITERATOR);
 }
 //map back to front -> parcours décroissant
 void skiplist_map_reverse(const SkipList* d, ScanOperator f, void *user_data){
-	Noeud* curseur=d->sentinel;
-	for (unsigned int i=0;i<d->size;i++){
-		curseur=curseur->pred[0];
-		f(curseur->key,user_data);
-	}
+	map_auxiliaire(d,f,user_data,BACKWARD_ITERATOR);
 }
 
 struct s_SkipListIterator {
 	Noeud* curseur;
-	SkipList* collection;
+	const SkipList* collection;
 	IteratorDirection direction;
 };
 
-SkipListIterator* skiplist_iterator_create(SkipList* d, IteratorDirection w){
+SkipListIterator* skiplist_iterator_create(const SkipList* d, IteratorDirection w){
 	SkipListIterator* it=malloc(sizeof(SkipListIterator));
 	it->collection=d;
 	it->direction=w;
@@ -214,7 +214,7 @@ bool skiplist_iterator_end(SkipListIterator* it){
 }
 
 SkipListIterator* skiplist_iterator_next(SkipListIterator* it){
-switch(it->direction){
+	switch(it->direction){
 		case FORWARD_ITERATOR:
 		it->curseur=it->curseur->succ[0];
 		break;

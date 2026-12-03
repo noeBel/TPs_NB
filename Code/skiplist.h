@@ -165,7 +165,7 @@ typedef struct s_SkipListIterator SkipListIterator;
  * @param w the way the iterator will go (FORWARD_ITERATOR or BACKWARD_ITERATOR)
  * @return the correcly initialized iterator
  */
-SkipListIterator* skiplist_iterator_create(SkipList* d, IteratorDirection w);
+SkipListIterator* skiplist_iterator_create(const SkipList* d, IteratorDirection w);
 
 /**
  *	@brief Destructor of an iterator.
