@@ -26,7 +26,7 @@ SkipList* skiplist_create(int nblevels) {
 	SkipList *d=malloc(sizeof(SkipList));
 	d->nblevels=nblevels;
 	d->size=0;
-	d->rand=rng_initialize(rand(),nblevels);
+	d->rand=rng_initialize(0,nblevels);
 	d->sentinel=malloc(sizeof(Noeud));
 	d->sentinel->level=nblevels;
 	d->sentinel->succ=calloc(nblevels,sizeof(Noeud*));
